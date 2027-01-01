@@ -1,14 +1,15 @@
 <div align="center">
 
-[![DevBox](https://img.shields.io/badge/DevBox-v1.0.0-d97706?style=for-the-badge&labelColor=1a1a1a)](https://github.com/Morteza-Sayadi/DevBox)
+<img src="https://img.shields.io/badge/DevBox-d97706?style=for-the-badge&labelColor=1a1a1a" alt="DevBox" height="70">
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-d97706?style=for-the-badge)](https://github.com/Morteza-Sayadi/DevBox/releases)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
+[![License](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
 
 ### Local web server for testing. Pick a folder, start the server, open in browser.
 
-**Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)**
+**Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)** · MIT License
 
 **English** · [فارسی](#-نسخه-فارسی)
 
@@ -81,15 +82,16 @@ DevBox is a development tool. Do not expose it to the public internet. Use it on
 
 <div dir="rtl">
 
-[![DevBox](https://img.shields.io/badge/DevBox-v1.0.0-d97706?style=for-the-badge&labelColor=1a1a1a)](https://github.com/Morteza-Sayadi/DevBox)
+<img src="https://img.shields.io/badge/DevBox-d97706?style=for-the-badge&labelColor=1a1a1a" alt="DevBox" height="70">
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-d97706?style=for-the-badge)](https://github.com/Morteza-Sayadi/DevBox/releases)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
+[![License](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
 
 ### سرور وب محلی برای تست. یه پوشه انتخاب کن، سرور رو روشن کن، توی مرورگر باز کن.
 
-**ساخته‌شده توسط [مرتضی صیادی](https://github.com/Morteza-Sayadi)**
+**ساخته‌شده توسط [مرتضی صیادی](https://github.com/Morteza-Sayadi)** · لایسنس MIT
 
 [English](#devbox) · **فارسی**
 

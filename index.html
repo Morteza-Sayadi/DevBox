@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevBox — Local Web Server</title>
+<meta name="description" content="Local web server for testing. Pick a folder, start the server, open in browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2'><rect x='2' y='2' width='20' height='8' rx='2'/><rect x='2' y='14' width='20' height='8' rx='2'/><line x1='6' y1='6' x2='6.01' y2='6'/><line x1='6' y1='18' x2='6.01' y2='18'/></svg>">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Inter', 'Segoe UI', Tahoma, sans-serif;
+    background:#0d1512; color:#e6f0ea;
+    min-height:100vh; line-height:1.6;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(52,211,153,.08), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(16,185,129,.06), transparent 50%);
+  }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 32px; }
+
+  nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 0; border-bottom:1px solid #1e3329;
+  }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:18px; color:#e6f0ea; }
+  .brand-mark {
+    width:38px; height:38px; border-radius:10px;
+    background:#34d399; color:#0d1512;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 20px rgba(52,211,153,.35);
+  }
+  .brand-mark svg { width:20px; height:20px; }
+  .nav-links { display:flex; gap:28px; align-items:center; }
+  .nav-links a {
+    color:#8ca89b; text-decoration:none; font-size:14px; font-weight:500;
+    transition:.15s;
+  }
+  .nav-links a:hover { color:#34d399; }
+  .lang-switch {
+    display:flex; gap:2px; background:#13201b;
+    border:1px solid #1e3329; border-radius:8px; padding:3px;
+  }
+  .lang-btn {
+    background:transparent; border:none; color:#8ca89b; cursor:pointer;
+    padding:5px 10px; border-radius:6px; font-size:12px; font-weight:600;
+    transition:.15s;
+  }
+  .lang-btn.active { background:#34d399; color:#0d1512; }
+
+  .hero { padding:80px 0 60px; max-width:640px; }
+  .hero .eyebrow {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 12px; border-radius:20px;
+    background:rgba(52,211,153,.1); color:#34d399;
+    border:1px solid rgba(52,211,153,.3);
+    font-size:12px; font-weight:700; letter-spacing:.5px;
+    margin-bottom:20px;
+  }
+  .hero .eyebrow::before {
+    content:''; width:6px; height:6px; border-radius:50%; background:#34d399;
+    box-shadow:0 0 8px #34d399;
+  }
+  .hero h1 {
+    font-size:clamp(36px, 5.5vw, 56px); font-weight:800;
+    color:#e6f0ea; line-height:1.1; letter-spacing:-1px;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent { color:#34d399; }
+  .hero p { font-size:18px; color:#8ca89b; margin-bottom:32px; }
+  .hero-cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn-hero {
+    display:inline-flex; align-items:center; gap:8px;
+    background:#34d399; color:#0d1512;
+    padding:12px 24px; border-radius:10px;
+    font-size:14px; font-weight:700; text-decoration:none;
+    transition:.15s;
+    box-shadow:0 8px 24px rgba(52,211,153,.3);
+  }
+  .btn-hero:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(52,211,153,.45); }
+  .btn-hero.secondary {
+    background:transparent; color:#34d399; border:1px solid #2a4638;
+    box-shadow:none;
+  }
+  .btn-hero.secondary:hover { background:#13201b; border-color:#34d399; }
+
+  .section { padding:60px 0; border-top:1px solid #1e3329; }
+  .section-label {
+    font-size:12px; font-weight:700; color:#5a7365;
+    letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;
+  }
+  .section-title {
+    font-size:clamp(24px, 3vw, 32px); font-weight:800;
+    color:#e6f0ea; margin-bottom:24px; letter-spacing:-.5px;
+  }
+
+  .steps { display:flex; flex-direction:column; gap:12px; max-width:720px; }
+  .step {
+    display:flex; align-items:flex-start; gap:16px;
+    padding:18px 20px; background:#13201b; border:1px solid #1e3329;
+    border-radius:12px; transition:.15s;
+  }
+  .step:hover { border-color:#34d399; }
+  .step-num {
+    width:32px; height:32px; border-radius:8px;
+    background:#34d399; color:#0d1512;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:14px; flex-shrink:0;
+  }
+  .step-body h3 { font-size:15px; font-weight:700; margin-bottom:2px; color:#e6f0ea; }
+  .step-body p { font-size:14px; color:#8ca89b; }
+
+  .features {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:16px;
+  }
+  .feature {
+    padding:22px; background:#13201b; border:1px solid #1e3329;
+    border-radius:12px; transition:.15s;
+  }
+  .feature:hover { border-color:#34d399; transform:translateY(-2px); }
+  .feature-icon {
+    width:44px; height:44px; border-radius:10px;
+    background:rgba(52,211,153,.1); color:#34d399;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+  }
+  .feature-icon svg { width:22px; height:22px; }
+  .feature h3 { font-size:15px; font-weight:700; margin-bottom:4px; color:#e6f0ea; }
+  .feature p { font-size:13px; color:#8ca89b; line-height:1.6; }
+
+  .cta-box {
+    background:linear-gradient(135deg, #13201b, #0f1a15);
+    border:1px solid #1e3329; color:#e6f0ea;
+    border-radius:16px; padding:56px 40px;
+    text-align:center; margin:40px 0;
+  }
+  .cta-box h2 { font-size:clamp(24px, 3vw, 36px); font-weight:800; margin-bottom:12px; letter-spacing:-.5px; }
+  .cta-box p { color:#8ca89b; margin-bottom:28px; font-size:16px; }
+
+  footer {
+    padding:40px 0 60px; text-align:center;
+    color:#5a7365; font-size:13px; border-top:1px solid #1e3329;
+  }
+  footer a { color:#34d399; text-decoration:none; font-weight:600; }
+  footer a:hover { color:#6ee7b7; }
+
+  @media (max-width: 768px) {
+    .wrap { padding:0 20px; }
+    .nav-links a:not(.lang-btn) { display:none; }
+    .hero { padding:50px 0 40px; }
+    .cta-box { padding:40px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <div class="brand-mark" id="brandMark"></div>
+      <span data-i18n="brand">DevBox</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#download" data-i18n="nav_download">Download</a>
+      <a href="https://github.com/Morteza-Sayadi/DevBox" target="_blank" data-i18n="nav_github">GitHub</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnFa" onclick="setLang('fa')">FA</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">
+      <span data-i18n="hero_badge">v1.0.0 · Now Available</span>
+    </div>
+    <h1 data-i18n="hero_title">Local web server for <span class="accent">testing</span>.</h1>
+    <p data-i18n="hero_sub">Pick a folder, start the server, open in browser. Zero config. Zero cloud. Zero dependencies.</p>
+    <div class="hero-cta">
+      <a class="btn-hero" href="https://github.com/Morteza-Sayadi/DevBox/releases/latest">
+        <span data-i18n="hero_download">Download for Windows</span>
+      </a>
+      <a class="btn-hero secondary" href="https://github.com/Morteza-Sayadi/DevBox">
+        <span data-i18n="hero_github">View on GitHub</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-label" data-i18n="how_label">How it works</div>
+    <h2 class="section-title" data-i18n="how_title">Six steps. That's it.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3 data-i18n="step1_title">Open DevBox</h3>
+          <p data-i18n="step1_desc">Launch the app.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3 data-i18n="step2_title">Pick a folder</h3>
+          <p data-i18n="step2_desc">The root of your site.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3 data-i18n="step3_title">Click Start Server</h3>
+          <p data-i18n="step3_desc">Default port is 8000.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3 data-i18n="step4_title">Open in browser</h3>
+          <p data-i18n="step4_desc">One click, or type the URL.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3 data-i18n="step5_title">Test your site</h3>
+          <p data-i18n="step5_desc">Watch the live request log.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3 data-i18n="step6_title">Stop when done</h3>
+          <p data-i18n="step6_desc">Click Stop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-label" data-i18n="features_label">Features</div>
+    <h2 class="section-title" data-i18n="features_title">Everything you need. Nothing you don't.</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon" data-icon="folder"></div>
+        <h3 data-i18n="f1_name">Pick any folder</h3>
+        <p data-i18n="f1_desc">Browse or paste a path. Serve any folder on your computer.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" data-icon="terminal"></div>
+        <h3 data-i18n="f2_name">Live request log</h3>
+        <p data-i18n="f2_desc">Every request: method, path, status, time.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" data-icon="refresh"></div>
+        <h3 data-i18n="f3_name">Auto reload</h3>
+        <p data-i18n="f3_desc">Save a file, the browser refreshes.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" data-icon="qr"></div>
+        <h3 data-i18n="f4_name">QR code</h3>
+        <p data-i18n="f4_desc">Test on your phone over the local network.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" data-icon="error"></div>
+        <h3 data-i18n="f5_name">Custom 404</h3>
+        <p data-i18n="f5_desc">Clean dark-themed error page.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" data-icon="list"></div>
+        <h3 data-i18n="f6_name">Directory listing</h3>
+        <p data-i18n="f6_desc">If there's no index.html, you get a file list.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-box" id="download">
+    <h2 data-i18n="cta_title">Ready to test your site?</h2>
+    <p data-i18n="cta_sub">Download DevBox for Windows and start testing.</p>
+    <a class="btn-hero" href="https://github.com/Morteza-Sayadi/DevBox/releases/latest" data-i18n="cta_btn">Download Setup.exe</a>
+  </div>
+
+  <footer>
+    <p data-i18n="footer_text">DevBox By Morteza Sayadi · MIT License</p>
+  </footer>
+</div>
+
+<script>
+const SVG_ICONS = {
+  server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+  qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+  error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>'
+};
+
+const I18N = {
+  en: {
+    brand: "DevBox",
+    nav_how: "How it works",
+    nav_features: "Features",
+    nav_download: "Download",
+    nav_github: "GitHub",
+    hero_badge: "v1.0.0 · Now Available",
+    hero_title: "Local web server for <span class='accent'>testing</span>.",
+    hero_sub: "Pick a folder, start the server, open in browser. Zero config. Zero cloud. Zero dependencies.",
+    hero_download: "Download for Windows",
+    hero_github: "View on GitHub",
+    how_label: "How it works",
+    how_title: "Six steps. That's it.",
+    step1_title: "Open DevBox",
+    step1_desc: "Launch the app.",
+    step2_title: "Pick a folder",
+    step2_desc: "The root of your site.",
+    step3_title: "Click Start Server",
+    step3_desc: "Default port is 8000.",
+    step4_title: "Open in browser",
+    step4_desc: "One click, or type the URL.",
+    step5_title: "Test your site",
+    step5_desc: "Watch the live request log.",
+    step6_title: "Stop when done",
+    step6_desc: "Click Stop.",
+    features_label: "Features",
+    features_title: "Everything you need. Nothing you don't.",
+    f1_name: "Pick any folder",
+    f1_desc: "Browse or paste a path. Serve any folder on your computer.",
+    f2_name: "Live request log",
+    f2_desc: "Every request: method, path, status, time.",
+    f3_name: "Auto reload",
+    f3_desc: "Save a file, the browser refreshes.",
+    f4_name: "QR code",
+    f4_desc: "Test on your phone over the local network.",
+    f5_name: "Custom 404",
+    f5_desc: "Clean dark-themed error page.",
+    f6_name: "Directory listing",
+    f6_desc: "If there's no index.html, you get a file list.",
+    cta_title: "Ready to test your site?",
+    cta_sub: "Download DevBox for Windows and start testing.",
+    cta_btn: "Download Setup.exe",
+    footer_text: "DevBox By Morteza Sayadi · MIT License"
+  },
+  fa: {
+    brand: "DevBox",
+    nav_how: "چطور کار می‌کنه",
+    nav_features: "ویژگی‌ها",
+    nav_download: "دانلود",
+    nav_github: "گیت‌هاب",
+    hero_badge: "نسخه ۱.۰.۰ · اکنون موجود است",
+    hero_title: "سرور وب محلی برای <span class='accent'>تست</span>.",
+    hero_sub: "یه پوشه انتخاب کن، سرور رو روشن کن، توی مرورگر باز کن. بدون تنظیمات. بدون ابر. بدون وابستگی.",
+    hero_download: "دانلود برای ویندوز",
+    hero_github: "مشاهده در گیت‌هاب",
+    how_label: "چطور کار می‌کنه",
+    how_title: "شش مرحله. همین.",
+    step1_title: "DevBox رو باز کن",
+    step1_desc: "برنامه رو اجرا کن.",
+    step2_title: "یه پوشه انتخاب کن",
+    step2_desc: "ریشه سایتت.",
+    step3_title: "Start Server رو بزن",
+    step3_desc: "پورت پیش‌فرض ۸۰۰۰.",
+    step4_title: "توی مرورگر باز کن",
+    step4_desc: "یک کلیک، یا URL رو تایپ کن.",
+    step5_title: "سایتت رو تست کن",
+    step5_desc: "لاگ زنده درخواست‌ها رو ببین.",
+    step6_title: "تموم شد، Stop بزن",
+    step6_desc: "Stop رو بزن.",
+    features_label: "ویژگی‌ها",
+    features_title: "هر چیزی که لازم داری. هیچ چیز اضافه‌ای.",
+    f1_name: "انتخاب هر پوشه",
+    f1_desc: "Browse یا مسیر دستی. هر پوشه‌ای روی کامپیوترت.",
+    f2_name: "لاگ زنده درخواست‌ها",
+    f2_desc: "هر درخواست: متد، مسیر، کد وضعیت، زمان.",
+    f3_name: "Auto reload",
+    f3_desc: "فایل رو ذخیره کن، مرورگر refresh می‌شه.",
+    f4_name: "QR code",
+    f4_desc: "تست روی گوشی از طریق شبکه محلی.",
+    f5_name: "صفحه ۴۰۴ سفارشی",
+    f5_desc: "صفحه خطای تمیز با تم تیره.",
+    f6_name: "Directory listing",
+    f6_desc: "اگه index.html نبود، لیست فایل‌ها.",
+    cta_title: "آماده‌ای سایتت رو تست کنی؟",
+    cta_sub: "DevBox رو برای ویندوز دانلود کن و شروع کن.",
+    cta_btn: "دانلود Setup.exe",
+    footer_text: "DevBox By Morteza Sayadi · MIT License"
+  }
+};
+
+let currentLang = 'en';
+try { currentLang = localStorage.getItem('devbox_lang') || 'en'; } catch(e) {}
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+}
+
+function applyLang() {
+  const html = document.documentElement;
+  html.lang = currentLang;
+  html.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) el.innerHTML = val;
+  });
+  document.getElementById('btnEn').classList.toggle('active', currentLang === 'en');
+  document.getElementById('btnFa').classList.toggle('active', currentLang === 'fa');
+  document.title = currentLang === 'fa'
+    ? 'DevBox — سرور وب محلی'
+    : 'DevBox — Local Web Server';
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  try { localStorage.setItem('devbox_lang', lang); } catch(e) {}
+  applyLang();
+}
+
+document.getElementById('brandMark').innerHTML = SVG_ICONS.server;
+document.querySelectorAll('[data-icon]').forEach(el => {
+  const name = el.getAttribute('data-icon');
+  if (SVG_ICONS[name]) el.innerHTML = SVG_ICONS[name];
+});
+
+applyLang();
+</script>
+</body>
+</html>

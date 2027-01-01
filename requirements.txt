@@ -1,0 +1,4 @@
+pywebview
+watchdog
+qrcode
+pillow

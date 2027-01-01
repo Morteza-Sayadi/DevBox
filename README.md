@@ -1,13 +1,11 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=d97706&height=120&section=header&text=DevBox&fontSize=60&fontColor=ffffff&animation=fadeIn" alt="DevBox">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=d97706&height=200&section=header&text=DevBox&fontSize=80&fontColor=ffffff&animation=fadeIn&desc=Local+Web+Server+for+Testing&descAlignY=75&descSize=18&descColor=ffffff" alt="DevBox">
 
 [![Version](https://img.shields.io/badge/version-1.0.0-d97706?style=for-the-badge)](https://github.com/Morteza-Sayadi/DevBox/releases)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
-
-### Local web server for testing. Pick a folder, start the server, open in browser.
 
 **Created by [Morteza Sayadi](https://github.com/Morteza-Sayadi)** · MIT License
 
@@ -73,6 +71,8 @@ DevBox is a development tool. Do not expose it to the public internet. Use it on
 
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=d97706&height=120&section=footer&animation=fadeIn" alt="footer">
+
 **DevBox By Morteza Sayadi | MIT License**
 
 </div>
@@ -82,7 +82,7 @@ DevBox is a development tool. Do not expose it to the public internet. Use it on
 
 <div dir="rtl">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=d97706&height=120&section=header&text=DevBox&fontSize=60&fontColor=ffffff&animation=fadeIn&reversal=true" alt="DevBox">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=d97706&height=200&section=header&text=DevBox&fontSize=80&fontColor=ffffff&animation=fadeIn&desc=Local+Web+Server+for+Testing&descAlignY=75&descSize=18&descColor=ffffff&reversal=true" alt="DevBox">
 
 ### سرور وب محلی برای تست. یه پوشه انتخاب کن، سرور رو روشن کن، توی مرورگر باز کن.
 
@@ -149,6 +149,8 @@ DevBox یه ابزار توسعه‌ست. به اینترنت عمومی expose 
 ---
 
 <div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=d97706&height=120&section=footer&animation=fadeIn" alt="footer">
 
 **DevBox By Morteza Sayadi | MIT License**
 
